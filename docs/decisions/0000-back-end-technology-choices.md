@@ -15,11 +15,11 @@ It should also be easily improved with a front-end framework, which will be chos
 ## Considered Options
 
 * Java: Spring Boot
-* C#: .NET
+* C#: .NET 11
 
 ## Decision Outcome
 
-Chosen option: "C#: .NET", because is known by both of us and is a modern language in which it is useful to have experience, for future career opportunities.
+Chosen option: "C#: .NET 11", because is known by both of us and is a modern language in which it is useful to have experience, for future career opportunities.
 
 ### Consequences
 
