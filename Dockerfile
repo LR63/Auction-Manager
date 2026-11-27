@@ -11,8 +11,13 @@ COPY Domain/. ./Domain
 COPY Application/. ./Application
 COPY Infrastructure/. ./Infrastructure
 COPY Web/ ./Web/
+COPY Tests/ ./Tests
 
 RUN dotnet restore Web/Web.csproj
+RUN dotnet restore Tests/Tests.csproj
+
+# Tests
+RUN dotnet test Tests/Tests.csproj -c Release --no-restore
 
 RUN dotnet publish Web/Web.csproj -c Release -o /app/publish --no-restore
 
