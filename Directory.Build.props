@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <!-- Active les analyseurs de qualité de code natifs .NET -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Exécute les règles de style (.editorconfig) pendant dotnet build -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Transforme les avertissements en erreurs (pour bloquer la CI) -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Ajout de SonarQube pour empêcher les code smells -->
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>
