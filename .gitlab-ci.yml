@@ -1,16 +1,25 @@
 image: mcr.microsoft.com/dotnet/sdk:11.0 
 
 stages:
+  - lint
   - build
   - test
 
+code_quality:
+  stage: lint
+  image: mcr.microsoft.com/dotnet/sdk:11.0
+  script:
+    - dotnet restore AuctionManager.slnx
+    - dotnet format AuctionManager.slnx --verify-no-changes --verbosity diagnostic
+
 build:
+  needs: []
   stage: build
   script:
-    - dotnet restore Web/Web.csproj
-    - dotnet build Web/Web.csproj --configuration Release
+    - dotnet restore AuctionManager.slnx
+    - dotnet build AuctionManager.slnx --configuration Release
 
 test:
   stage: test
   script:
-    - dotnet test Web/Web.csproj --configuration Release
+    - dotnet test AuctionManager.slnx --configuration Release
