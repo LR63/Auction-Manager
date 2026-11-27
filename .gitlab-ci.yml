@@ -7,10 +7,10 @@ stages:
 build:
   stage: build
   script:
-    - dotnet restore
-    - dotnet build --configuration Release
+    - dotnet restore Web/Web.csproj
+    - dotnet build Web/Web.csproj --configuration Release
 
 test:
   stage: test
   script:
-    - dotnet test --configuration Release
+    - dotnet test Web/Web.csproj --configuration Release

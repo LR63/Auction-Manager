@@ -7,14 +7,14 @@ FROM mcr.microsoft.com/dotnet/sdk:$DOTNET_VERSION AS build
 # Copy all files into build
 WORKDIR /src
 
-COPY domain/. ./domain
-COPY application/. ./application
-COPY infrastructure/. ./infrastructure
-COPY web/ ./web/
+COPY Domain/. ./Domain
+COPY Application/. ./Application
+COPY Infrastructure/. ./Infrastructure
+COPY Web/ ./Web/
 
-RUN dotnet restore web/*.csproj
+RUN dotnet restore Web/Web.csproj
 
-RUN dotnet publish web/*.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish Web/Web.csproj -c Release -o /app/publish --no-restore
 
 # 2. Runtime
 
