@@ -10,10 +10,11 @@ WORKDIR /src
 COPY domain/. ./domain
 COPY application/. ./application
 COPY infrastructure/. ./infrastructure
+COPY web/ ./web/
 
-RUN dotnet restore infrastructure/*.csproj
+RUN dotnet restore web/*.csproj
 
-RUN dotnet publish infrastructure/*.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish web/*.csproj -c Release -o /app/publish --no-restore
 
 # 2. Runtime
 
@@ -23,4 +24,4 @@ WORKDIR /app
 
 COPY --from=build /app/publish .
 
-ENTRYPOINT ["dotnet", "AuctionManager.Infrastructure.dll"]
+ENTRYPOINT ["dotnet", "Web.dll"]
