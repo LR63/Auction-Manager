@@ -13,4 +13,4 @@ build:
 test:
   stage: test
   script:
-    - dotnet test --configuration Release
+    - dotnet test web/Web.csproj --configuration Release
