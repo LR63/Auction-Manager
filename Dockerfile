@@ -13,7 +13,7 @@ COPY infrastructure/. ./infrastructure
 
 RUN dotnet restore infrastructure/*.csproj
 
-RUN dotnet publish "infrastructure/*.csproj" -c Release -o /app/publish --no-restore
+RUN dotnet publish infrastructure/*.csproj -c Release -o /app/publish --no-restore
 
 # 2. Runtime
 
