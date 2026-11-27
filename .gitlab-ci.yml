@@ -13,6 +13,7 @@ code_quality:
     - dotnet format AuctionManager.slnx --verify-no-changes --verbosity diagnostic
 
 build:
+  needs: []
   stage: build
   script:
     - dotnet restore AuctionManager.slnx
