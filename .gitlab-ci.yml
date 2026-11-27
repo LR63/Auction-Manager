@@ -7,10 +7,10 @@ stages:
 build:
   stage: build
   script:
-    - dotnet restore Web/Web.csproj
-    - dotnet build Web/Web.csproj --configuration Release
+    - dotnet restore AuctionManager.slnx
+    - dotnet build AuctionManager.slnx --configuration Release
 
 test:
   stage: test
   script:
-    - dotnet test Web/Web.csproj --configuration Release
+    - dotnet test AuctionManager.slnx --configuration Release
