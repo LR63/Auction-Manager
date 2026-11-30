@@ -30,4 +30,18 @@ public class Money(float amount, string currency = "EUR")
     {
         return HashCode.Combine(InitialAmount, Currency);
     }
+
+    public Money Add(Money other)
+    {
+        if (Currency != other.Currency)
+            throw new InvalidOperationException("Different currencies cannot be added.");
+        return new Money(AmountInCurrency + other.AmountInCurrency, Currency);
+    }
+
+    public Money ChangeCurrency(string newCurrency)
+    {
+        if (!ExchangeRates.ContainsKey(newCurrency))
+            throw new InvalidOperationException("Unsupported currency.");
+        return new Money(InitialAmount, newCurrency);
+    }
 }
