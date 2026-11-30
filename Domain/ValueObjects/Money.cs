@@ -1,6 +1,6 @@
 namespace Domain.ValueObjects;
 
-public class Money(float amount, string currency = "USD")
+public class Money(float amount, string currency = "EUR")
 {
     private static readonly Dictionary<string, float> ExchangeRates = new()
     {
@@ -15,4 +15,19 @@ public class Money(float amount, string currency = "USD")
     public float InitialAmount { get; } = amount;
     public float AmountInCurrency { get; } = amount * ExchangeRates[currency];
     public string Currency { get; } = currency;
+
+    public override string ToString()
+    {
+        return $"{AmountInCurrency} {Currency}";
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Money other && MathF.Abs(InitialAmount - other.InitialAmount) <= 0.0001f;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(InitialAmount, Currency);
+    }
 }
