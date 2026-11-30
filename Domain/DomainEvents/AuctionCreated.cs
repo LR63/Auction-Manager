@@ -6,7 +6,7 @@ public class AuctionCreated
 {
     public User Seller { get; }
     public User Bidder { get; }
-    
+
     public AuctionCreated(User seller, User bidder)
     {
         Seller = seller;
