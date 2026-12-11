@@ -2,10 +2,13 @@ using Domain.ValueObjects;
 
 namespace Domain.DomainEvents;
 
-public record AuctionCreated(int SellerId, int ItemId, Money StartingPrice)
+public record AuctionCreated(
+    int AuctionId,
+    int SellerId,
+    int ItemId,
+    Money StartingPrice) : IDomainEvent
 {
-    public int AuctionId { get; init; }
-    public DateTime CreatedAt { get; } = DateTime.UtcNow;
-    
-    // Add AuctionDuration into the primary constructor
+    public int AggregateId => AuctionId;
+    public DateTime OccurredAt => DateTime.Now;
 }
+// Add AuctionDuration into the primary constructor
