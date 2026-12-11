@@ -1,5 +1,6 @@
-using Web.Components;
 using Infrastructure;
+
+using Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
