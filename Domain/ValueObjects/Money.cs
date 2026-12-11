@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Domain.ValueObjects;
 
 public class Money(float amount, string currency = "EUR")
@@ -18,7 +20,7 @@ public class Money(float amount, string currency = "EUR")
 
     public override string ToString()
     {
-        return $"{AmountInCurrency} {Currency}";
+        return $"{AmountInCurrency.ToString(CultureInfo.InvariantCulture)} {Currency}";
     }
 
     public override bool Equals(object? obj)
