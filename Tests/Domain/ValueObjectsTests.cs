@@ -75,4 +75,14 @@ public class ValueObjectsTests
         Assert.Equal("100 USD", money2.ChangeCurrency("USD").ToString());
         Assert.Throws<InvalidOperationException>(() => money1.ChangeCurrency("ABC"));
     }
+
+    // -------------------- AuctionDuration ---------------------
+    [Fact]
+    public void TestAuctionDuration1()
+    {
+        // Tests GetEndDate
+        AuctionDuration duration1 = new(120);
+        DateTime startDate = new(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc);
+        Assert.Equal(new DateTime(2026, 11, 21, 2, 0, 0, DateTimeKind.Utc), duration1.GetEndDate(startDate));
+    }
 }
