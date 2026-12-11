@@ -1,4 +1,4 @@
-namespace Domain.Entities;
+namespace Domain.Models;
 
 public class Auction(User seller, int currentBid = 0)
 {

@@ -1,6 +1,4 @@
-using System.Runtime.InteropServices.JavaScript;
-
-namespace Domain.Entities;
+namespace Domain.Models;
 
 public class Transaction(User sender, User receiver, int amount)
 {

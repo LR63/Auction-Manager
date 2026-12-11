@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Domain.Entities;
+namespace Domain.Models;
 
 public class User(String name = "newuser", String email = "", String password = "")
 {
