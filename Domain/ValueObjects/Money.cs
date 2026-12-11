@@ -12,8 +12,8 @@ public class Money(float amount, string currency = "EUR")
         ["CHF"] = 1.0938f,
     };
 
-    public float InitialAmount { get; } = amount;
-    public float AmountInCurrency { get; } = amount * ExchangeRates[currency];
+    public float InitialAmount { get; } = amount / ExchangeRates[currency];
+    public float AmountInCurrency { get; } = amount;
     public string Currency { get; } = currency;
 
     public override string ToString()
@@ -42,10 +42,10 @@ public class Money(float amount, string currency = "EUR")
 
     public Money ChangeCurrency(string newCurrency)
     {
-        if (!ExchangeRates.ContainsKey(newCurrency))
+        if (!ExchangeRates.TryGetValue(newCurrency, out float value))
         {
             throw new InvalidOperationException("Unsupported currency.");
         }
-        return new Money(InitialAmount, newCurrency);
+        return new Money(InitialAmount * value, newCurrency);
     }
 }
