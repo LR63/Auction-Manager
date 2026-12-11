@@ -40,6 +40,6 @@ public partial class Email
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Address);
+        return StringComparer.OrdinalIgnoreCase.GetHashCode(Address);
     }
 }
