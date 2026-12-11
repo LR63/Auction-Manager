@@ -1,15 +1,11 @@
-using Domain.Entities;
+using Domain.ValueObjects;
 
 namespace Domain.DomainEvents;
 
-public class AuctionCreated
+public record AuctionCreated(int SellerId, int ItemId, Money StartingPrice)
 {
-    public User Seller { get; }
-    public User Bidder { get; }
-
-    public AuctionCreated(User seller, User bidder)
-    {
-        Seller = seller;
-        Bidder = bidder;
-    }
+    public int AuctionId { get; init; }
+    public DateTime CreatedAt { get; } = DateTime.UtcNow;
+    
+    // Add AuctionDuration into the primary constructor
 }
