@@ -30,6 +30,7 @@ public class ValueObjectsTests
 
         Email email2 = new("JEAN123@GMAIL.COM");
         Assert.True(email1.Equals(email2));
+        Assert.True(email1.GetHashCode().Equals(email2.GetHashCode()));
 
         Email email3 = new("Jean123@yahoo.com");
         Assert.False(email1.Equals(email3));
