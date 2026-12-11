@@ -35,7 +35,7 @@ public partial class Email
 
     public override bool Equals(object? obj)
     {
-        return obj is Email other && Address == other.Address;
+        return obj is Email other && Address.Equals(other.Address, StringComparison.OrdinalIgnoreCase);
     }
 
     public override int GetHashCode()
