@@ -488,3 +488,8 @@ $RECYCLE.BIN/
 
 # skills
 skills/
+
+# Database
+.db
+*.db-shm
+*.db-wal
