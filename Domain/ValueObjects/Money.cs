@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Domain.ValueObjects;
 
-public class Money(float amount, string currency = "EUR")
+public class Money
 {
     private static readonly Dictionary<string, float> ExchangeRates = new()
     {
@@ -14,9 +14,20 @@ public class Money(float amount, string currency = "EUR")
         ["CHF"] = 1.0938f,
     };
 
-    public float InitialAmount { get; } = amount / ExchangeRates[currency];
-    public float AmountInCurrency { get; } = amount;
-    public string Currency { get; } = currency;
+    public Money(float amount, string currency = "EUR")
+    {
+        if (!ExchangeRates.TryGetValue(currency, out float rate))
+        {
+            throw new InvalidOperationException("Unsupported currency.");
+        }
+        InitialAmount = amount / rate;
+        AmountInCurrency = amount;
+        Currency = currency;
+    }
+
+    private float InitialAmount { get; }
+    private float AmountInCurrency { get; }
+    private string Currency { get; }
 
     public override string ToString()
     {
