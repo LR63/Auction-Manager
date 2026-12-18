@@ -7,6 +7,8 @@ FROM mcr.microsoft.com/dotnet/sdk:$DOTNET_VERSION AS build
 # Copy all files into build
 WORKDIR /src
 
+COPY Directory.Build.props .
+COPY .editorconfig .
 COPY Domain/. ./Domain
 COPY Application/. ./Application
 COPY Infrastructure/. ./Infrastructure

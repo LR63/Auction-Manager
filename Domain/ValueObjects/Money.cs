@@ -1,34 +1,51 @@
+using System.Globalization;
+
 namespace Domain.ValueObjects;
 
-public class Money(float amount, string currency = "EUR")
+public class Money
 {
-    private static readonly Dictionary<string, float> ExchangeRates = new()
+    private static readonly Dictionary<string, decimal> ExchangeRates = new()
     {
-        ["USD"] = 1f,
-        ["EUR"] = 0.9145f,
-        ["JPY"] = 0.0057f,
-        ["GBP"] = 1.1984f,
-        ["CAD"] = 0.6421f,
-        ["CHF"] = 1.0938f,
+        ["USD"] = 1m,
+        ["EUR"] = 0.9145m,
+        ["JPY"] = 0.0057m,
+        ["GBP"] = 1.1984m,
+        ["CAD"] = 0.6421m,
+        ["CHF"] = 1.0938m,
     };
 
-    public float InitialAmount { get; } = amount / ExchangeRates[currency];
-    public float AmountInCurrency { get; } = amount;
-    public string Currency { get; } = currency;
+    public Money(decimal amount, string currency = "EUR")
+    {
+        if (string.IsNullOrWhiteSpace(currency) || !ExchangeRates.TryGetValue(currency, out _))
+        {
+            throw new InvalidOperationException("Unsupported currency.");
+        }
+        AmountInCurrency = amount;
+        Currency = currency;
+    }
+
+    private Money()
+    {
+        // Required by EF core
+    }
+
+    public decimal AmountInUsd => AmountInCurrency / ExchangeRates[Currency];
+    public decimal AmountInCurrency { get; private set; }
+    public string Currency { get; private set; } = null!;
 
     public override string ToString()
     {
-        return $"{AmountInCurrency} {Currency}";
+        return $"{Math.Round(AmountInCurrency, 2).ToString(CultureInfo.InvariantCulture)} {Currency}";
     }
 
     public override bool Equals(object? obj)
     {
-        return obj is Money other && MathF.Abs(InitialAmount - other.InitialAmount) <= 0.0001f;
+        return obj is Money other && Math.Round(AmountInUsd, 4) == Math.Round(other.AmountInUsd, 4);
     }
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(InitialAmount, Currency);
+        return HashCode.Combine(Math.Round(AmountInUsd, 4));
     }
 
     public Money Add(Money other)
@@ -42,10 +59,10 @@ public class Money(float amount, string currency = "EUR")
 
     public Money ChangeCurrency(string newCurrency)
     {
-        if (!ExchangeRates.TryGetValue(newCurrency, out float value))
+        if (string.IsNullOrWhiteSpace(newCurrency) || !ExchangeRates.TryGetValue(newCurrency, out decimal value))
         {
             throw new InvalidOperationException("Unsupported currency.");
         }
-        return new Money(InitialAmount * value, newCurrency);
+        return new Money(AmountInUsd * value, newCurrency);
     }
 }
