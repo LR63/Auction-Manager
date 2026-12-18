@@ -1,5 +1,6 @@
 using Domain.Models;
 using Domain.Repositories;
+using Domain.ValueObjects;
 
 namespace Infrastructure.Repositories;
 
@@ -9,20 +10,19 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
     {
         return await context.Products.FirstOrDefaultAsync(a => a.Id == auctionId);
     }
-    public Task<IEnumerable<Auction>> GetAllAuctionsAsync()
+    public async Task<IEnumerable<Auction>> GetAllAuctionsAsync()
     {
-        return Task.FromResult<IEnumerable<Auction>>([]);
-        // TODO
+        return await context.Products.AsNoTracking().ToListAsync();
     }
-    public Task InsertAuctionAsync(Auction auction)
+    public async Task InsertAuctionAsync(Auction auction)
     {
-        return Task.CompletedTask;
-        // TODO
+        await context.Products.AddAsync(auction);
     }
-    public Task UpdateAuctionAsync(int auctionId, Auction auction)
+    public async Task UpdateAuctionAsync(int auctionId, Money currentBid, User bidder)
     {
-        return Task.CompletedTask;
-        // TODO
+        await context.Products.Where(a => a.Id == auctionId).ExecuteUpdateAsync(a => a
+            .SetProperty(a => a.CurrentBid, currentBid.AmountInCurrency)
+            .SetProperty(a => a.Bidders, a.Bidders.Append(bidder)));
     }
     public Task DeleteAuctionAsync(int auctionId)
     {
