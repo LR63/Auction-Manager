@@ -30,12 +30,12 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
 
         auction.CurrentBid = currentBid;
         auction.Bidders.Add(bidder);
-
-        await context.SaveChangesAsync();
     }
-    public Task DeleteAuctionAsync(int auctionId)
+    public async Task DeleteAuctionAsync(int auctionId)
     {
-        return Task.CompletedTask;
-        // TODO
+        Auction auction = await context.Auctions.FirstOrDefaultAsync(a => a.Id == auctionId)
+        ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
+
+        context.Auctions.Remove(auction);
     }
 }
