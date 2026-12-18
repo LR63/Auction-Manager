@@ -9,11 +9,6 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
     {
         return await context.Products.FirstOrDefaultAsync(a => a.Id == auctionId);
     }
-    public Task SaveAuctionAsync(Auction auction)
-    {
-        return Task.CompletedTask;
-        // TODO
-    }
     public Task<IEnumerable<Auction>> GetAllAuctionsAsync()
     {
         return Task.FromResult<IEnumerable<Auction>>([]);

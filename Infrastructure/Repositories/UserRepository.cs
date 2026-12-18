@@ -10,11 +10,6 @@ public class UserRepository : IUserRepository
         return Task.FromResult<User?>(null);
         // TODO
     }
-    public Task SaveUserAsync(User user)
-    {
-        return Task.CompletedTask;
-        // TODO
-    }
     public Task<IEnumerable<User>> GetAllUsersAsync()
     {
         return Task.FromResult<IEnumerable<User>>([]);
