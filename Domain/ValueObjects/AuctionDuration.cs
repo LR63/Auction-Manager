@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations.Schema;
-
 namespace Domain.ValueObjects;
 
 public class AuctionDuration
