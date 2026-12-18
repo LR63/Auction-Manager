@@ -1,7 +1,9 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Globalization;
 
 namespace Domain.ValueObjects;
 
+[ComplexType]
 public class Money
 {
     private static readonly Dictionary<string, decimal> ExchangeRates = new()
@@ -55,7 +57,7 @@ public class Money
 
     public Money ChangeCurrency(string newCurrency)
     {
-        if (string.IsNullOrWhiteSpace(newCurrency) ||!ExchangeRates.TryGetValue(newCurrency, out decimal value))
+        if (string.IsNullOrWhiteSpace(newCurrency) || !ExchangeRates.TryGetValue(newCurrency, out decimal value))
         {
             throw new InvalidOperationException("Unsupported currency.");
         }

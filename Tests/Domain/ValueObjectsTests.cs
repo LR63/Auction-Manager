@@ -76,7 +76,7 @@ public class ValueObjectsTests
         Assert.Equal("100 USD", money2.ChangeCurrency("USD").ToString());
         Assert.Throws<InvalidOperationException>(() => money1.ChangeCurrency("ABC"));
     }
-    
+
     [Fact]
     public void TestMoney4()
     {
