@@ -17,7 +17,7 @@ public class Auction
 
     public int Id { get; init; }
     public User Seller { get; private set; } = null!;
-    public List<User> Bidders { get; private set; } = new();
+    public HashSet<User> Bidders { get; private set; } = new();
     public Money CurrentBid { get; set; } = new(0);
     public AuctionDuration AuctionDuration { get; init; } = new(60);
 }
