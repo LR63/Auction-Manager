@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace Domain.ValueObjects;
 
+[ComplexType]
 public class AuctionDuration(int minutes = 60)
 {
     public TimeSpan Duration { get; } = TimeSpan.FromMinutes(minutes);
