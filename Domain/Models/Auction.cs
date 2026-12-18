@@ -1,10 +1,23 @@
+using Domain.ValueObjects;
+
 namespace Domain.Models;
 
-public class Auction(User seller, int currentBid = 0)
+public class Auction
 {
-    public User Seller { get; } = seller;
-    public List<User> Bidders { get; } = [];
-    public int CurrentBid { get; set; } = currentBid;
+    public Auction(User seller, Money? currentBid)
+    {
+        Seller = seller;
+        CurrentBid = currentBid ?? new Money(0);
+    }
 
-    // Add the time: AuctionDuration
+    private Auction()
+    {
+        // Required by EF core
+    }
+
+    public int Id { get; init; }
+    public User Seller { get; private set; } = null!;
+    public HashSet<User> Bidders { get; private set; } = [];
+    public Money CurrentBid { get; set; } = new(0);
+    public AuctionDuration AuctionDuration { get; init; } = new(60);
 }
