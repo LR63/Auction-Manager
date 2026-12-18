@@ -2,12 +2,24 @@ using Domain.ValueObjects;
 
 namespace Domain.Models;
 
-public class Transaction(User sender, User receiver, int amount)
+public class Transaction
 {
-    public int Id { get; set; }
-    public User Sender { get; set; } = sender;
-    public User Receiver { get; set; } = receiver;
-    public DateTime TransactionDate { get; } = DateTime.Now;
+    public Transaction(User sender, User receiver, int amount)
+    {
+        Sender = sender;
+        Receiver = receiver;
+        Amount = new Money(amount);
+    }
 
-    public Money Amount { get; set; } = new(amount);
+    private Transaction()
+    {
+        // Required for EF Core
+    }
+
+    public int Id { get; set; }
+    public User Sender { get; private set; } = null!;
+    public User Receiver { get; private set; } = null!;
+    public DateTime TransactionDate { get; private set; } = DateTime.Now;
+
+    public Money Amount { get; set; } = new(0);
 }

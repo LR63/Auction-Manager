@@ -3,7 +3,6 @@ using System.Globalization;
 
 namespace Domain.ValueObjects;
 
-[ComplexType]
 public class Money
 {
     private static readonly Dictionary<string, decimal> ExchangeRates = new()
@@ -18,18 +17,22 @@ public class Money
 
     public Money(decimal amount, string currency = "EUR")
     {
-        if (string.IsNullOrWhiteSpace(currency) || !ExchangeRates.TryGetValue(currency, out decimal rate))
+        if (string.IsNullOrWhiteSpace(currency) || !ExchangeRates.TryGetValue(currency, out _))
         {
             throw new InvalidOperationException("Unsupported currency.");
         }
-        AmountInUsd = amount / rate;
         AmountInCurrency = amount;
         Currency = currency;
     }
 
-    public decimal AmountInUsd { get; }
-    public decimal AmountInCurrency { get; }
-    public string Currency { get; }
+    private Money()
+    {
+        // Required by EF core
+    }
+
+    public decimal AmountInUsd => AmountInCurrency / ExchangeRates[Currency];
+    public decimal AmountInCurrency { get; private set; }
+    public string Currency { get; private set; } = null!;
 
     public override string ToString()
     {

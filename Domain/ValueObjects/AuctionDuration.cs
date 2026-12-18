@@ -2,10 +2,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.ValueObjects;
 
-[ComplexType]
-public class AuctionDuration(int minutes = 60)
+public class AuctionDuration
+
 {
-    public TimeSpan Duration { get; } = TimeSpan.FromMinutes(minutes);
+    public AuctionDuration(int? minutes)
+    {
+        Duration = TimeSpan.FromMinutes(minutes ?? 60);
+    }
+
+    private AuctionDuration()
+    {
+        // Required by EF core
+    }
+
+    public TimeSpan Duration { get; private set; }
 
     public override string ToString()
     {

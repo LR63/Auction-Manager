@@ -4,16 +4,29 @@ using Domain.ValueObjects;
 
 namespace Domain.Models;
 
-public class User(String name = "newuser", Email? email = null, String password = "")
+public class User
 {
+    public User(String name, Email email, String password = "")
+    {
+        ArgumentNullException.ThrowIfNull(email);
+
+        Name = name;
+        Email = email;
+        Password = password;
+    }
+
+    private User()
+    {
+        // Required for EF Core
+    }
+
     public int Id { get; init; }
 
-    [StringLength(50)]
-    public String Name { get; set; } = name;
+    [StringLength(50)] public String Name { get; set; } = null!;
 
-    public Email Email { get; set; } = email ?? new Email("");
+    public Email Email { get; set; } = null!;
 
-    public String Password { get; set; } = password;    // Secure the password
+    public String Password { get; set; } = string.Empty;   // Secure the password
 
     public Money Money { get; set; } = new(0);
 }

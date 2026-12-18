@@ -3,14 +3,14 @@ using System.Text.RegularExpressions;
 
 namespace Domain.ValueObjects;
 
-[ComplexType]
 public partial class Email
 {
     [GeneratedRegex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")]
     private static partial Regex EmailRegex { get; }
-    public string Host { get; private set; }
-    public string User { get; private set; }
-    public string Address { get; private set; }
+
+    public string Host { get; private set; } = null!;
+    public string User { get; private set; } = null!;
+    public string Address { get; private set; } = null!;
 
     public Email(string email)
     {
@@ -28,6 +28,11 @@ public partial class Email
         this.Address = email;
         this.User = parts[0];
         this.Host = parts[1];
+    }
+
+    private Email()
+    {
+        // Required by EF core
     }
 
     public override string ToString()
