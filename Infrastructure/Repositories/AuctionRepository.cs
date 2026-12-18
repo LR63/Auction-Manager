@@ -2,27 +2,36 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.ValueObjects;
 
+using Infrastructure.Persistence;
+
+using Microsoft.EntityFrameworkCore;
+
 namespace Infrastructure.Repositories;
 
 public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
 {
     public async Task<Auction?> GetAuctionByIdAsync(int auctionId)
     {
-        return await context.Products.FirstOrDefaultAsync(a => a.Id == auctionId);
+        return await context.Auctions.FirstOrDefaultAsync(a => a.Id == auctionId)
+        ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
     }
     public async Task<IEnumerable<Auction>> GetAllAuctionsAsync()
     {
-        return await context.Products.AsNoTracking().ToListAsync();
+        return await context.Auctions.AsNoTracking().ToListAsync();
     }
     public async Task InsertAuctionAsync(Auction auction)
     {
-        await context.Products.AddAsync(auction);
+        await context.Auctions.AddAsync(auction);
     }
     public async Task UpdateAuctionAsync(int auctionId, Money currentBid, User bidder)
     {
-        await context.Products.Where(a => a.Id == auctionId).ExecuteUpdateAsync(a => a
-            .SetProperty(a => a.CurrentBid, currentBid.AmountInCurrency)
-            .SetProperty(a => a.Bidders, a.Bidders.Append(bidder)));
+        Auction auction = await context.Auctions.Include(a => a.Bidders).FirstOrDefaultAsync(a => a.Id == auctionId)
+        ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
+
+        auction.CurrentBid = currentBid;
+        auction.Bidders.Add(bidder);
+
+        await context.SaveChangesAsync();
     }
     public Task DeleteAuctionAsync(int auctionId)
     {
