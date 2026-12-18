@@ -33,19 +33,15 @@ public class Money(float amount, string currency = "EUR")
 
     public Money Add(Money other)
     {
-        if (Currency != other.Currency)
-        {
-            throw new InvalidOperationException("Different currencies cannot be added.");
-        }
-        return new Money(AmountInCurrency + other.AmountInCurrency, Currency);
+        return Currency != other.Currency
+            ? throw new InvalidOperationException("Different currencies cannot be added.")
+            : new Money(AmountInCurrency + other.AmountInCurrency, Currency);
     }
 
     public Money ChangeCurrency(string newCurrency)
     {
-        if (!ExchangeRates.TryGetValue(newCurrency, out float value))
-        {
-            throw new InvalidOperationException("Unsupported currency.");
-        }
-        return new Money(InitialAmount * value, newCurrency);
+        return !ExchangeRates.TryGetValue(newCurrency, out float value)
+            ? throw new InvalidOperationException("Unsupported currency.")
+            : new Money(InitialAmount * value, newCurrency);
     }
 }
