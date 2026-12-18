@@ -41,9 +41,9 @@ public class ValueObjectsTests
     public void TestMoney1()
     {
         // Tests Equals et ToString
-        Money money1 = new(100f, "USD");
-        Money money2 = new(91.45f, "EUR");
-        Money money3 = new(100f, "EUR");
+        Money money1 = new(100m, "USD");
+        Money money2 = new(91.45m, "EUR");
+        Money money3 = new(100m, "EUR");
 
         Assert.Equal("100 USD", money1.ToString());
         Assert.Equal("91.45 EUR", money2.ToString());
@@ -56,9 +56,9 @@ public class ValueObjectsTests
     public void TestMoney2()
     {
         // Tests Add
-        Money money1 = new(100f, "USD");
-        Money money2 = new(50f, "USD");
-        Money money3 = new(91.45f, "EUR");
+        Money money1 = new(100m, "USD");
+        Money money2 = new(50m, "USD");
+        Money money3 = new(91.45m, "EUR");
         Assert.Equal("150 USD", money1.Add(money2).ToString());
         Assert.Throws<InvalidOperationException>(() => money1.Add(money3));
     }
@@ -67,14 +67,22 @@ public class ValueObjectsTests
     public void TestMoney3()
     {
         // Tests ChangeCurrency
-        Money money1 = new(100f, "USD");
-        Money money2 = new(91.45f, "EUR");
+        Money money1 = new(100m, "USD");
+        Money money2 = new(91.45m, "EUR");
         Assert.Equal("100 USD", money1.ChangeCurrency("USD").ToString());
         Assert.Equal("91.45 EUR", money2.ChangeCurrency("EUR").ToString());
 
         Assert.Equal("91.45 EUR", money1.ChangeCurrency("EUR").ToString());
         Assert.Equal("100 USD", money2.ChangeCurrency("USD").ToString());
         Assert.Throws<InvalidOperationException>(() => money1.ChangeCurrency("ABC"));
+    }
+    
+    [Fact]
+    public void TestMoney4()
+    {
+        // Tests null or space values as a currency
+        Assert.Throws<InvalidOperationException>(() => new Money(100m, ""));
+        Assert.Throws<InvalidOperationException>(() => new Money(100m, "  "));
     }
 
     // -------------------- AuctionDuration ---------------------
