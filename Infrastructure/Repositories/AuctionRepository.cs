@@ -1,14 +1,13 @@
-using Domain.Repositories;
 using Domain.Models;
+using Domain.Repositories;
 
 namespace Infrastructure.Repositories;
 
-public class AuctionRepository : IAuctionRepository
+public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
 {
-    public Task<Auction?> GetAuctionByIdAsync(int auctionId)
+    public async Task<Auction?> GetAuctionByIdAsync(int auctionId)
     {
-        return Task.FromResult<Auction?>(null);
-        // TODO
+        return await context.Products.FirstOrDefaultAsync(a => a.Id == auctionId);
     }
     public Task SaveAuctionAsync(Auction auction)
     {
