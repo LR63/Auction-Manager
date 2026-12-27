@@ -1,28 +1,42 @@
 using Domain.Models;
 using Domain.Repositories;
 
+using Infrastructure.Persistence;
+
+using Microsoft.EntityFrameworkCore;
+
 namespace Infrastructure.Repositories;
 
-public class UserRepository : IUserRepository
+public class UserRepository(AuctionDbContext context) : IUserRepository
 {
-    public Task<User?> GetUserByIdAsync(int userId)
+    public async Task<User?> GetUserByIdAsync(int userId)
     {
-        return Task.FromResult<User?>(null);
+        return await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
+        ?? throw new InvalidOperationException($"User with ID {userId} not found.");
     }
-    public Task<IEnumerable<User>> GetAllUsersAsync()
+    public async Task<IEnumerable<User>> GetAllUsersAsync()
     {
-        return Task.FromResult<IEnumerable<User>>([]);
+        return await context.Users.AsNoTracking().ToListAsync();
     }
-    public Task InsertUserAsync(User user)
+    public async Task InsertUserAsync(User user)
     {
-        return Task.CompletedTask;
+        await context.Users.AddAsync(user);
     }
-    public Task UpdateUserAsync(int userId, User user)
+    public async Task UpdateUserAsync(int userId, User user)
     {
-        return Task.CompletedTask;
+        User existingUser = await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
+        ?? throw new InvalidOperationException($"User with ID {userId} not found.");
+
+        existingUser.Name = user.Name;
+        existingUser.Email = user.Email;
+        existingUser.Password = user.Password;
+        existingUser.Money = user.Money;
     }
-    public Task DeleteUserAsync(int userId)
+    public async Task DeleteUserAsync(int userId)
     {
-        return Task.CompletedTask;
+        User user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
+        ?? throw new InvalidOperationException($"User with ID {userId} not found.");
+
+        context.Users.Remove(user);
     }
 }
