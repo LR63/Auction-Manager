@@ -23,7 +23,7 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
     {
         await context.Auctions.AddAsync(auction);
     }
-    public async Task UpdateAuctionAsync(int auctionId, Money currentBid, User bidder)
+    public async Task AddBidToAuctionAsync(int auctionId, Money currentBid, User bidder)
     {
         Auction auction = await context.Auctions.Include(a => a.Bidders).FirstOrDefaultAsync(a => a.Id == auctionId)
         ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
