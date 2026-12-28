@@ -35,13 +35,13 @@ public class User
         ArgumentNullException.ThrowIfNull(newEmail);
         Email = newEmail;
     }
-    
+
     public void ChangePassword(string password)
     {
         ArgumentNullException.ThrowIfNull(password);
         Password = password;
     }
-    
+
     public void ChangeName(string name)
     {
         ArgumentNullException.ThrowIfNull(name);
