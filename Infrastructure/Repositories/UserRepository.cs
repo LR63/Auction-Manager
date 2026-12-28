@@ -1,0 +1,42 @@
+using Domain.Models;
+using Domain.Repositories;
+
+using Infrastructure.Persistence;
+
+using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Repositories;
+
+public class UserRepository(AuctionDbContext context) : IUserRepository
+{
+    public async Task<User?> GetUserByIdAsync(int userId)
+    {
+        return await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
+        ?? throw new InvalidOperationException($"User with ID {userId} not found.");
+    }
+    public async Task<IEnumerable<User>> GetAllUsersAsync()
+    {
+        return await context.Users.AsNoTracking().ToListAsync();
+    }
+    public async Task InsertUserAsync(User user)
+    {
+        await context.Users.AddAsync(user);
+    }
+    public async Task UpdateUserAsync(int userId, User user)
+    {
+        User existingUser = await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
+        ?? throw new InvalidOperationException($"User with ID {userId} not found.");
+
+        existingUser.Name = user.Name;
+        existingUser.Email = user.Email;
+        existingUser.Password = user.Password;
+        existingUser.Money = user.Money;
+    }
+    public async Task DeleteUserAsync(int userId)
+    {
+        User user = await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
+        ?? throw new InvalidOperationException($"User with ID {userId} not found.");
+
+        context.Users.Remove(user);
+    }
+}

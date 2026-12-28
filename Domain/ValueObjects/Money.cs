@@ -50,19 +50,15 @@ public class Money
 
     public Money Add(Money other)
     {
-        if (Currency != other.Currency)
-        {
-            throw new InvalidOperationException("Different currencies cannot be added.");
-        }
-        return new Money(AmountInCurrency + other.AmountInCurrency, Currency);
+        return Currency != other.Currency
+            ? throw new InvalidOperationException("Different currencies cannot be added.")
+            : new Money(AmountInCurrency + other.AmountInCurrency, Currency);
     }
 
     public Money ChangeCurrency(string newCurrency)
     {
-        if (string.IsNullOrWhiteSpace(newCurrency) || !ExchangeRates.TryGetValue(newCurrency, out decimal value))
-        {
-            throw new InvalidOperationException("Unsupported currency.");
-        }
-        return new Money(AmountInUsd * value, newCurrency);
+        return string.IsNullOrWhiteSpace(newCurrency) || !ExchangeRates.TryGetValue(newCurrency, out decimal value)
+            ? throw new InvalidOperationException("Unsupported currency.")
+            : new Money(AmountInUsd * value, newCurrency);
     }
 }
