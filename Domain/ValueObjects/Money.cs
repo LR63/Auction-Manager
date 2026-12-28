@@ -51,7 +51,7 @@ public class Money : IComparable
     public int CompareTo(Object? obj)
     {
         ArgumentNullException.ThrowIfNull(obj);
-        if (typeof(Money) == obj.GetType())
+        if (typeof(Money) != obj.GetType())
         {
             throw new ArgumentException(obj.GetType() + "is not of type Money.");
         }
