@@ -21,6 +21,7 @@ public class UserRepository(AuctionDbContext context) : IUserRepository
     public async Task InsertUserAsync(User user)
     {
         await context.Users.AddAsync(user);
+        await context.SaveChangesAsync();
     }
     public async Task UpdateUserAsync(int userId, User user)
     {
@@ -31,6 +32,8 @@ public class UserRepository(AuctionDbContext context) : IUserRepository
         existingUser.Email = user.Email;
         existingUser.Password = user.Password;
         existingUser.Money = user.Money;
+
+        await context.SaveChangesAsync();
     }
     public async Task DeleteUserAsync(int userId)
     {
@@ -38,5 +41,6 @@ public class UserRepository(AuctionDbContext context) : IUserRepository
         ?? throw new InvalidOperationException($"User with ID {userId} not found.");
 
         context.Users.Remove(user);
+        await context.SaveChangesAsync();
     }
 }
