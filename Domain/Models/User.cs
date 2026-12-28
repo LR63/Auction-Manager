@@ -22,11 +22,29 @@ public class User
 
     public int Id { get; init; }
 
-    [StringLength(50)] public String Name { get; set; } = null!;
+    [StringLength(50)] public String Name { get; private set; } = null!;
 
-    public Email Email { get; set; } = null!;
+    public Email Email { get; private set; } = null!;
 
-    public String Password { get; set; } = string.Empty;   // Secure the password
+    public String Password { get; private set; } = string.Empty;   // Secure the password
 
-    public Money Money { get; set; } = new(0);
+    public Money Money { get; private set; } = new(0);
+
+    public void ChangeEmail(Email newEmail)
+    {
+        ArgumentNullException.ThrowIfNull(newEmail);
+        Email = newEmail;
+    }
+    
+    public void ChangePassword(string password)
+    {
+        ArgumentNullException.ThrowIfNull(password);
+        Password = password;
+    }
+    
+    public void ChangeName(string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        Name = name;
+    }
 }

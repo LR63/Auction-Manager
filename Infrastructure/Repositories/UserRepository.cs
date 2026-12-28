@@ -28,10 +28,13 @@ public class UserRepository(AuctionDbContext context) : IUserRepository
         User existingUser = await context.Users.FirstOrDefaultAsync(u => u.Id == userId)
         ?? throw new InvalidOperationException($"User with ID {userId} not found.");
 
-        existingUser.Name = user.Name;
-        existingUser.Email = user.Email;
-        existingUser.Password = user.Password;
-        existingUser.Money = user.Money;
+        existingUser.ChangeName(user.Name);
+        existingUser.ChangeEmail(user.Email);
+        existingUser.ChangePassword(user.Password);
+        // existingUser.Money = user.Money;
+        // This line is commented as a user should not be able to change its money simply by updating its profile
+        // Only winning an auction should remove their money
+        // And creating a special method to add money to their account
 
         await context.SaveChangesAsync();
     }
