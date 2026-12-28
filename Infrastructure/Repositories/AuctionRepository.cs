@@ -22,6 +22,7 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
     public async Task InsertAuctionAsync(Auction auction)
     {
         await context.Auctions.AddAsync(auction);
+        await context.SaveChangesAsync();
     }
     public async Task AddBidToAuctionAsync(int auctionId, Money currentBid, User bidder)
     {
@@ -30,6 +31,7 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
 
         auction.CurrentBid = currentBid;
         auction.Bidders.Add(bidder);
+        await context.SaveChangesAsync();
     }
     public async Task DeleteAuctionAsync(int auctionId)
     {
@@ -37,5 +39,6 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
         ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
 
         context.Auctions.Remove(auction);
+        await context.SaveChangesAsync();
     }
 }
