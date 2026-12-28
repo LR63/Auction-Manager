@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Domain.ValueObjects;
 
-public class Money
+public class Money : IComparable
 {
     private static readonly Dictionary<string, decimal> ExchangeRates = new()
     {
@@ -40,13 +40,31 @@ public class Money
 
     public override bool Equals(object? obj)
     {
-        return obj is Money other && Math.Round(AmountInUsd, 4) == Math.Round(other.AmountInUsd, 4);
+        return CompareTo(obj) == 0;
     }
 
     public override int GetHashCode()
     {
         return HashCode.Combine(Math.Round(AmountInUsd, 4));
     }
+
+    public int CompareTo(Object? obj)
+    {
+        ArgumentNullException.ThrowIfNull(obj);
+        if (typeof(Money) == obj.GetType())
+        {
+            throw new ArgumentException(obj.GetType() + "is not of type Money.");
+        }
+        Money other = (Money)obj;
+        return Math.Round(AmountInUsd, 4).CompareTo(Math.Round(other.AmountInUsd, 4));
+    }
+    
+    public static bool operator <(Money left, Money right) => left.CompareTo(right) < 0;
+    public static bool operator >(Money left, Money right) => left.CompareTo(right) > 0;
+    public static bool operator <=(Money left, Money right) => left.CompareTo(right) <= 0;
+    public static bool operator >=(Money left, Money right) => left.CompareTo(right) >= 0;
+    public static bool operator ==(Money left, Money right) => left.Equals(right);
+    public static bool operator !=(Money left, Money right) => !left.Equals(right);
 
     public Money Add(Money other)
     {
