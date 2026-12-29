@@ -6,9 +6,9 @@ public record AuctionCreated(
     int AuctionId,
     int SellerId,
     int ItemId,
+    AuctionDuration Duration,
     Money StartingPrice) : IDomainEvent
 {
     public int AggregateId => AuctionId;
-    public DateTime OccurredAt => DateTime.Now;
+    public DateTimeOffset OccurredAt => DateTimeOffset.UtcNow;
 }
-// Add AuctionDuration into the primary constructor

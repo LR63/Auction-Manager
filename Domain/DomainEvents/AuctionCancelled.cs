@@ -5,5 +5,5 @@ public record AuctionCancelled(
     ) : IDomainEvent
 {
     public int AggregateId => AuctionId;
-    public DateTime OccurredAt => DateTime.Now;
+    public DateTimeOffset OccurredAt => DateTimeOffset.UtcNow;
 }

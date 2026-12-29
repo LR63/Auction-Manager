@@ -9,7 +9,7 @@ public record AuctionClosed(
     Money Price) : IDomainEvent
 {
     public int AggregateId => AuctionId;
-    public DateTime OccurredAt => DateTime.Now;
+    public DateTimeOffset OccurredAt => DateTimeOffset.UtcNow;
 }
 
 // We could possibily add the item?

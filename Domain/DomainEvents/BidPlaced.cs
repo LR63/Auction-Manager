@@ -8,5 +8,5 @@ public record BidPlaced(
     Money Amount) : IDomainEvent
 {
     public int AggregateId => AuctionId;
-    public DateTime OccurredAt => DateTime.Now;
+    public DateTimeOffset OccurredAt => DateTimeOffset.UtcNow;
 }
