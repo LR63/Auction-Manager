@@ -16,7 +16,7 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229190655_UpdateAuctionMapping";
+    public override string LastMigrationId => "20261229202025_AddItemDbSet";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -42,6 +42,9 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("ProductId")
                     .HasColumnType("INTEGER");
 
                 b.Property<int>("SellerId")
@@ -72,9 +75,32 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("ProductId");
+
                 b.HasIndex("SellerId");
 
                 b.ToTable("Auctions");
+            });
+
+        modelBuilder.Entity("Domain.Models.Item", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("Items");
             });
 
         modelBuilder.Entity("Domain.Models.Transaction", b =>
@@ -179,11 +205,19 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Domain.Models.Auction", b =>
             {
+                b.HasOne("Domain.Models.Item", "Product")
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
                 b.HasOne("Domain.Models.User", "Seller")
                     .WithMany()
                     .HasForeignKey("SellerId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("Product");
 
                 b.Navigation("Seller");
             });

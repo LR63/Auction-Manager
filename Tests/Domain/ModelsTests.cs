@@ -15,6 +15,7 @@ public class ModelsTests
         var fakeTimeProvider = new FakeTimeProvider();
         Auction auction = new(
             new User("TestUser", new Email("test@mail.com")),
+            new Item("Test"),
             new Money(5),
             new AuctionDuration(5),
             fakeTimeProvider);
@@ -28,6 +29,7 @@ public class ModelsTests
         // Tests that the auction cannot start with a negative bid
         Auction auction = new(
             new User("TestUser", new Email("test@mail.com")),
+            new Item("Test"),
             new Money(-5),
             new AuctionDuration(5));
         Assert.Equal(0,auction.CurrentBid.AmountInUsd);

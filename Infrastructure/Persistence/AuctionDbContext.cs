@@ -37,4 +37,5 @@ public class AuctionDbContext(DbContextOptions<AuctionDbContext> options) : DbCo
     public DbSet<User> Users { get; set; } = null!;
     public DbSet<Auction> Auctions { get; set; } = null!;
     public DbSet<Transaction> Transactions { get; set; } = null!;
+    public DbSet<Item> Items { get; set; } = null!;
 }

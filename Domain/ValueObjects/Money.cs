@@ -31,8 +31,8 @@ public sealed class Money : IComparable<Money>, IEquatable<Money>
     }
 
     public decimal AmountInUsd => AmountInCurrency / ExchangeRates[Currency];
-    public decimal AmountInCurrency { get; }
-    public string Currency { get; } = null!;
+    public decimal AmountInCurrency { get; private set; }
+    public string Currency { get; private set; } = string.Empty;
 
     public override string ToString()
     {
