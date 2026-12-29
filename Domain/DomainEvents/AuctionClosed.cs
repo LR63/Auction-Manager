@@ -5,7 +5,7 @@ namespace Domain.DomainEvents;
 public record AuctionClosed(
     int AuctionId,
     int SellerId,
-    int WinnerId,
+    int? WinnerId,
     Money Price) : IDomainEvent
 {
     public int AggregateId => AuctionId;
