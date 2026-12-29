@@ -27,7 +27,7 @@ public class Auction
     public IReadOnlyCollection<User> Bidders => _bidders.AsReadOnly();
     public Money CurrentBid { get; private set; } = new(0);
     private DateTime StartTime { get; }
-    private AuctionDuration Duration { get; init; } = null!;
+    public AuctionDuration Duration { get; init; } = null!;
 
     public AuctionState AuctionState => Duration.GetEndDate(StartTime) <= _timeProvider.GetUtcNow().DateTime
         ? AuctionState.Closed

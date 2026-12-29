@@ -17,7 +17,7 @@ public class AuctionDbContext(DbContextOptions<AuctionDbContext> options) : DbCo
         modelBuilder.Entity<User>(u => u.ComplexProperty(c => c.Money));
         modelBuilder.Entity<User>(u => u.ComplexProperty(c => c.Email));
 
-        modelBuilder.Entity<Auction>(a => a.ComplexProperty(c => c.AuctionDuration));
+        modelBuilder.Entity<Auction>(a => a.ComplexProperty(c => c.Duration));
         modelBuilder.Entity<Auction>(a => a.ComplexProperty(c => c.CurrentBid));
 
         modelBuilder.Entity<Transaction>(t => t.ComplexProperty(c => c.Amount));
