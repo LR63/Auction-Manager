@@ -9,7 +9,7 @@ public class Auction
     {
         Seller = seller;
         Product = product;
-        CurrentBid = currentBid is null || currentBid.AmountInUsd<0 ? new Money(0) : currentBid;
+        CurrentBid = currentBid is null || currentBid.AmountInUsd < 0 ? new Money(0) : currentBid;
         Duration = duration ?? new AuctionDuration(60);
         _timeProvider = timeProvider ?? TimeProvider.System;
         StartTime = _timeProvider.GetUtcNow().DateTime;
@@ -39,11 +39,11 @@ public class Auction
     {
         ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(amount);
-        
+
         bool isSeller = user.Id != 0 && Seller.Id != 0
             ? user.Id == Seller.Id
             : ReferenceEquals(user, Seller);
-        
+
         if (isSeller)
         {
             throw new InvalidOperationException("The seller cannot bid in its own auction.");

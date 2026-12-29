@@ -3,30 +3,30 @@ using Domain.Repositories;
 
 namespace Application.Services;
 
-public class UserService(IUserRepository repository)
+public class UserService(IUserRepository userRepository)
 {
     public Task<User?> GetUserByIdAsync(int userId)
     {
-        return repository.GetUserByIdAsync(userId);
+        return userRepository.GetUserByIdAsync(userId);
     }
 
     public Task<IEnumerable<User>> GetAllUsersAsync()
     {
-        return repository.GetAllUsersAsync();
+        return userRepository.GetAllUsersAsync();
     }
 
     public async Task CreateUserAsync(User user)
     {
-        await repository.InsertUserAsync(user);
+        await userRepository.InsertUserAsync(user);
     }
 
     public async Task UpdateUserAsync(int userId, User user)
     {
-        await repository.UpdateUserAsync(userId, user);
+        await userRepository.UpdateUserAsync(userId, user);
     }
 
     public async Task DeleteUserAsync(int userId)
     {
-        await repository.DeleteUserAsync(userId);
+        await userRepository.DeleteUserAsync(userId);
     }
 }

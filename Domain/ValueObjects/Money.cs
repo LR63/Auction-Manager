@@ -53,7 +53,7 @@ public sealed class Money : IComparable<Money>, IEquatable<Money>
     {
         return HashCode.Combine(AmountInCurrency, Currency);
     }
-    
+
     public int CompareTo(Money? other)
     {
         if (other is null) return 1;
@@ -69,8 +69,8 @@ public sealed class Money : IComparable<Money>, IEquatable<Money>
     public static bool operator >(Money left, Money right) => left.CompareTo(right) > 0;
     public static bool operator <=(Money left, Money right) => left.CompareTo(right) <= 0;
     public static bool operator >=(Money left, Money right) => left.CompareTo(right) >= 0;
-    public static bool operator ==(Money? left, Money? right) => Equals(left,right);
-    public static bool operator !=(Money? left, Money? right) => !Equals(left,right);
+    public static bool operator ==(Money? left, Money? right) => Equals(left, right);
+    public static bool operator !=(Money? left, Money? right) => !Equals(left, right);
 
     public Money Add(Money other)
     {

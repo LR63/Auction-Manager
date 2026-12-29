@@ -32,6 +32,6 @@ public class ModelsTests
             new Item("Test"),
             new Money(-5),
             new AuctionDuration(5));
-        Assert.Equal(0,auction.CurrentBid.AmountInUsd);
+        Assert.Equal(0, auction.CurrentBid.AmountInUsd);
     }
 }
