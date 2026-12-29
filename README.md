@@ -73,7 +73,7 @@ dotnet format AuctionManager.slnx
 ## Database
 
 
-Persistence is handled by `AuctionDbContext` in `Infrastructure/Persistence/AuctionDbContext.cs`, configured to use SQLite (`Data Source=../BDD.db`).
+Persistence is handled by `AuctionDbContext` in `Infrastructure/Persistence/AuctionDbContext.cs`, using SQLite configured via `ConnectionStrings:DefaultConnection` in `Web/appsettings.json` (default: `Data Source=BDD.db`) and passed to `AddInfrastructure(...)` from `Web/Program.cs`.
 
 
 To apply or add Entity Framework Core migrations:
@@ -84,6 +84,9 @@ dotnet ef database update --project Infrastructure/Infrastructure.csproj --start
 ```
 
 
+You can override the connection string with the `ConnectionStrings__DefaultConnection` environment variable (or in `Web/appsettings.Development.json` for local development).
+
+
 ## Docker
 
 The multi-stage `Dockerfile` restores, runs the unit tests in `Release` mode, publishes `Web/Web.csproj`, and packages it into the ASP.NET 11 runtime image:
@@ -91,7 +94,7 @@ The multi-stage `Dockerfile` restores, runs the unit tests in `Release` mode, pu
 
 ```bash
 docker build -t auction-manager .
-docker run --rm -p 8080:8080 auction-manager
+docker run --rm -p 8080:8080 -e ConnectionStrings__DefaultConnection="Data Source=/app/data/BDD.db" -v "$(pwd)/data:/app/data" auction-manager
 ```
 
 
