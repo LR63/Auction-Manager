@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Domain.ValueObjects;
 
-public class Money : IComparable
+public sealed class Money : IComparable, IEquatable<Money>
 {
     private static readonly Dictionary<string, decimal> ExchangeRates = new()
     {
@@ -20,6 +20,7 @@ public class Money : IComparable
         {
             throw new InvalidOperationException("Unsupported currency.");
         }
+
         AmountInCurrency = amount;
         Currency = currency;
     }
@@ -30,31 +31,37 @@ public class Money : IComparable
     }
 
     public decimal AmountInUsd => AmountInCurrency / ExchangeRates[Currency];
-    public decimal AmountInCurrency { get; private set; }
-    public string Currency { get; private set; } = null!;
+    public decimal AmountInCurrency { get; }
+    public string Currency { get; } = null!;
 
     public override string ToString()
     {
         return $"{Math.Round(AmountInCurrency, 2).ToString(CultureInfo.InvariantCulture)} {Currency}";
     }
 
+    public bool Equals(Money? other)
+    {
+        return other is not null && AmountInCurrency == other.AmountInCurrency && Currency == other.Currency;
+    }
+
     public override bool Equals(object? obj)
     {
-        return CompareTo(obj) == 0;
+        return obj is Money other && Equals(other);
     }
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Math.Round(AmountInUsd, 4));
+        return HashCode.Combine(AmountInCurrency, Currency);
     }
 
     public int CompareTo(Object? obj)
     {
         ArgumentNullException.ThrowIfNull(obj);
-        if (typeof(Money) != obj.GetType())
+        if (obj is Money)
         {
             throw new ArgumentException(obj.GetType() + "is not of type Money.");
         }
+
         Money other = (Money)obj;
         return Math.Round(AmountInUsd, 4).CompareTo(Math.Round(other.AmountInUsd, 4));
     }

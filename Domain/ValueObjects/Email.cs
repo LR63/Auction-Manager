@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Domain.ValueObjects;
 
-public partial class Email
+public sealed partial class Email
 {
     [GeneratedRegex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")]
     private static partial Regex EmailRegex { get; }

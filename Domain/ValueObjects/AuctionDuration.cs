@@ -1,6 +1,6 @@
 namespace Domain.ValueObjects;
 
-public class AuctionDuration
+public sealed class AuctionDuration
 
 {
     public AuctionDuration(int? minutes)
