@@ -34,17 +34,9 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
         await context.SaveChangesAsync();
     }
 
-    public async Task AddBidToAuctionAsync(int auctionId, Money currentBid, int bidderId)
+    public async Task UpdateAuctionAsync(Auction auction)
     {
-        User user = await context.Users.FirstOrDefaultAsync(u => u.Id == auctionId)
-                    ?? throw new InvalidOperationException($"User with ID {bidderId} not found.");
-        Auction auction = await context.Auctions
-                              .Include(a => a.Bidders)
-                              .Include(a => a.Seller)
-                              .FirstOrDefaultAsync(a => a.Id == auctionId)
-                          ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
-
-        auction.PlaceBid(user, currentBid);
+        context.Auctions.Update(auction);
         await context.SaveChangesAsync();
     }
 

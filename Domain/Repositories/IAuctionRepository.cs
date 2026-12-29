@@ -8,6 +8,6 @@ public interface IAuctionRepository
     Task<Auction?> GetAuctionByIdAsync(int auctionId);
     Task<IEnumerable<Auction>> GetAllAuctionsAsync();
     Task InsertAuctionAsync(Auction auction);
-    Task AddBidToAuctionAsync(int auctionId, Money currentBid, int bidderId);
+    Task UpdateAuctionAsync(Auction auction);
     Task DeleteAuctionAsync(int auctionId);
 }

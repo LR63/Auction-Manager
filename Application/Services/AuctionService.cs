@@ -4,30 +4,36 @@ using Domain.ValueObjects;
 
 namespace Application.Services;
 
-public class AuctionService(IAuctionRepository repository)
+public class AuctionService(IAuctionRepository auctionRepository, IUserRepository userRepository)
 {
     public Task<Auction?> GetAuctionByIdAsync(int auctionId)
     {
-        return repository.GetAuctionByIdAsync(auctionId);
+        return auctionRepository.GetAuctionByIdAsync(auctionId);
     }
 
     public Task<IEnumerable<Auction>> GetAllAuctionsAsync()
     {
-        return repository.GetAllAuctionsAsync();
+        return auctionRepository.GetAllAuctionsAsync();
     }
 
     public async Task CreateAuctionAsync(Auction auction)
     {
-        await repository.InsertAuctionAsync(auction);
+        await auctionRepository.InsertAuctionAsync(auction);
     }
 
-    public async Task AddBidToAuctionAsync(int auctionId, Money currentBid, User bidder)
+    public async Task PlaceBidAsync(int auctionId, Money currentBid, int bidderId)
     {
-        await repository.AddBidToAuctionAsync(auctionId, currentBid, bidder);
+        User user = await userRepository.GetUserByIdAsync(bidderId)
+                    ?? throw new InvalidOperationException($"User with ID {bidderId} not found.");
+        Auction auction = await auctionRepository.GetAuctionByIdAsync(auctionId)
+                          ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
+
+        auction.PlaceBid(user, currentBid);
+        await auctionRepository.UpdateAuctionAsync(auction);
     }
 
     public async Task DeleteAuctionAsync(int auctionId)
     {
-        await repository.DeleteAuctionAsync(auctionId);
+        await auctionRepository.DeleteAuctionAsync(auctionId);
     }
 }
