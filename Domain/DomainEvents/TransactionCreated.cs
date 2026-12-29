@@ -6,6 +6,7 @@ public record TransactionCreated(
     int TransactionId,
     int SenderId,
     int ReceiverId,
+    int AuctionId,
     Money Amount
 ) : IDomainEvent
 {
