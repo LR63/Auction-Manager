@@ -21,14 +21,14 @@ public class AuctionService(IAuctionRepository auctionRepository, IUserRepositor
         await auctionRepository.InsertAuctionAsync(auction);
     }
 
-    public async Task PlaceBidAsync(int auctionId, Money currentBid, int bidderId)
+    public async Task PlaceBidAsync(int auctionId, Money bidAmount, int bidderId)
     {
-        User user = await userRepository.GetUserByIdAsync(bidderId)
+        _ = await userRepository.GetUserByIdAsync(bidderId)
                     ?? throw new InvalidOperationException($"User with ID {bidderId} not found.");
         Auction auction = await auctionRepository.GetAuctionByIdAsync(auctionId)
                           ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
 
-        auction.PlaceBid(user, currentBid);
+        auction.PlaceBid(bidderId, bidAmount);
         await auctionRepository.UpdateAuctionAsync(auction);
     }
 

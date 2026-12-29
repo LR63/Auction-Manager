@@ -13,18 +13,13 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
     public async Task<Auction?> GetAuctionByIdAsync(int auctionId)
     {
         return await context.Auctions
-                   .Include(a => a.Bidders)
-                   .Include(a => a.Seller)
-                   .FirstOrDefaultAsync(a => a.Id == auctionId)
-               ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
+                   .FirstOrDefaultAsync(a => a.Id == auctionId);
     }
 
     public async Task<IEnumerable<Auction>> GetAllAuctionsAsync()
     {
         return await context.Auctions
             .AsNoTrackingWithIdentityResolution()
-            .Include(a => a.Seller)
-            .Include(a => a.Bidders)
             .ToListAsync();
     }
 

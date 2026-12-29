@@ -4,11 +4,11 @@ namespace Domain.Models;
 
 public class Auction
 {
-    public Auction(User seller, Item product, Money? currentBid, AuctionDuration? duration,
+    public Auction(int sellerId, int itemId, Money? currentBid, AuctionDuration? duration,
         TimeProvider? timeProvider = null)
     {
-        Seller = seller;
-        Product = product;
+        SellerId = sellerId;
+        ItemId = itemId;
         CurrentBid = currentBid is null || currentBid.AmountInUsd < 0 ? new Money(0) : currentBid;
         Duration = duration ?? new AuctionDuration(60);
         _timeProvider = timeProvider ?? TimeProvider.System;
@@ -23,10 +23,10 @@ public class Auction
     private readonly TimeProvider _timeProvider = TimeProvider.System;
 
     public int Id { get; init; }
-    public User Seller { get; private set; } = null!;
-    public Item Product { get; private set; } = null!;
-    private readonly HashSet<User> _bidders = [];
-    public IReadOnlyCollection<User> Bidders => _bidders.AsReadOnly();
+    public int SellerId { get; private set; }
+    public int ItemId { get; private set; }
+    private readonly HashSet<int> _biddersId = [];
+    public IReadOnlyCollection<int> BiddersId => _biddersId.AsReadOnly();
     public Money CurrentBid { get; private set; } = new(0);
     public DateTime StartTime { get; private set; }
     public AuctionDuration Duration { get; init; } = null!;
@@ -35,14 +35,11 @@ public class Auction
         ? AuctionState.Closed
         : AuctionState.Open;
 
-    public void PlaceBid(User user, Money amount)
+    public void PlaceBid(int userId, Money amount)
     {
-        ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(amount);
 
-        bool isSeller = user.Id != 0 && Seller.Id != 0
-            ? user.Id == Seller.Id
-            : ReferenceEquals(user, Seller);
+        bool isSeller = userId == SellerId;
 
         if (isSeller)
         {
@@ -59,7 +56,7 @@ public class Auction
             throw new InvalidOperationException("The current auction is not open.");
         }
 
-        _bidders.Add(user);
+        _biddersId.Add(userId);
         CurrentBid = amount;
     }
 }

@@ -4,10 +4,10 @@ namespace Domain.Models;
 
 public class Transaction
 {
-    public Transaction(User sender, User receiver, Decimal amount)
+    public Transaction(int senderId, int receiverId, Decimal amount)
     {
-        Sender = sender;
-        Receiver = receiver;
+        SenderId = senderId;
+        ReceiverId = receiverId;
         Amount = new Money(amount);
     }
 
@@ -17,8 +17,8 @@ public class Transaction
     }
 
     public int Id { get; init; }
-    public User Sender { get; private set; } = null!;
-    public User Receiver { get; private set; } = null!;
+    public int SenderId { get; private set; }
+    public int ReceiverId { get; private set; }
     public DateTime TransactionDate { get; private set; } = DateTime.Now;
     public Money Amount { get; private set; } = new(0);
 }
