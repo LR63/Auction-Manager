@@ -58,7 +58,7 @@ public class Money : IComparable
         Money other = (Money)obj;
         return Math.Round(AmountInUsd, 4).CompareTo(Math.Round(other.AmountInUsd, 4));
     }
-    
+
     public static bool operator <(Money left, Money right) => left.CompareTo(right) < 0;
     public static bool operator >(Money left, Money right) => left.CompareTo(right) > 0;
     public static bool operator <=(Money left, Money right) => left.CompareTo(right) <= 0;
