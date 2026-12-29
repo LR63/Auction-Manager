@@ -4,7 +4,7 @@ namespace Domain.ValueObjects;
 
 public sealed partial class Email
 {
-    [GeneratedRegex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")]
+    [GeneratedRegex(@"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,63})+)$")]
     private static partial Regex EmailRegex { get; }
 
     public string Host { get; private set; } = null!;
