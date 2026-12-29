@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Domain.ValueObjects;
 
-public sealed class Money : IComparable, IEquatable<Money>
+public sealed class Money : IComparable<Money>, IEquatable<Money>
 {
     private static readonly Dictionary<string, decimal> ExchangeRates = new()
     {
@@ -53,25 +53,24 @@ public sealed class Money : IComparable, IEquatable<Money>
     {
         return HashCode.Combine(AmountInCurrency, Currency);
     }
-
-    public int CompareTo(Object? obj)
+    
+    public int CompareTo(Money? other)
     {
-        ArgumentNullException.ThrowIfNull(obj);
-        if (obj is Money)
+        if (other is null) return 1;
+        if (other.Currency != Currency)
         {
-            throw new ArgumentException(obj.GetType() + "is not of type Money.");
+            throw new InvalidOperationException("Cannot compare different currencies.");
         }
 
-        Money other = (Money)obj;
-        return Math.Round(AmountInUsd, 4).CompareTo(Math.Round(other.AmountInUsd, 4));
+        return Math.Round(AmountInCurrency, 4).CompareTo(Math.Round(other.AmountInCurrency, 4));
     }
 
     public static bool operator <(Money left, Money right) => left.CompareTo(right) < 0;
     public static bool operator >(Money left, Money right) => left.CompareTo(right) > 0;
     public static bool operator <=(Money left, Money right) => left.CompareTo(right) <= 0;
     public static bool operator >=(Money left, Money right) => left.CompareTo(right) >= 0;
-    public static bool operator ==(Money left, Money right) => left.Equals(right);
-    public static bool operator !=(Money left, Money right) => !left.Equals(right);
+    public static bool operator ==(Money? left, Money? right) => Equals(left,right);
+    public static bool operator !=(Money? left, Money? right) => !Equals(left,right);
 
     public Money Add(Money other)
     {
