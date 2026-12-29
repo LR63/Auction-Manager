@@ -38,7 +38,11 @@ public class Auction
         ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(amount);
         
-        if (user.Equals(Seller))
+        bool isSeller = user.Id != 0 && Seller.Id != 0
+            ? user.Id == Seller.Id
+            : ReferenceEquals(user, Seller);
+        
+        if (isSeller)
         {
             throw new InvalidOperationException("The seller cannot bid in its own auction.");
         }

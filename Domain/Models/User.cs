@@ -30,17 +30,6 @@ public class User
 
     public Money Money { get; private set; } = new(0);
 
-    public override bool Equals(object? obj)
-    {
-        ArgumentNullException.ThrowIfNull(obj);
-        User other = (User)obj;
-        return other.Id == Id;
-    }
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(Id);
-    }
-
     public void ChangeEmail(Email newEmail)
     {
         ArgumentNullException.ThrowIfNull(newEmail);
