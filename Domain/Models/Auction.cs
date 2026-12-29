@@ -8,7 +8,7 @@ public class Auction
         TimeProvider? timeProvider = null)
     {
         Seller = seller;
-        CurrentBid = currentBid ?? new Money(0);
+        CurrentBid = currentBid is null || currentBid.AmountInUsd<0 ? new Money(0) : currentBid;
         Duration = duration ?? new AuctionDuration(60);
         _timeProvider = timeProvider ?? TimeProvider.System;
         StartTime = _timeProvider.GetUtcNow().DateTime;
@@ -23,10 +23,10 @@ public class Auction
 
     public int Id { get; init; }
     public User Seller { get; private set; } = null!;
-    private HashSet<User> _bidders { get; set; } = [];
+    private readonly HashSet<User> _bidders = [];
     public IReadOnlyCollection<User> Bidders => _bidders.AsReadOnly();
     public Money CurrentBid { get; private set; } = new(0);
-    private DateTime StartTime { get; }
+    public DateTime StartTime { get; private set; }
     public AuctionDuration Duration { get; init; } = null!;
 
     public AuctionState AuctionState => Duration.GetEndDate(StartTime) <= _timeProvider.GetUtcNow().DateTime
@@ -35,6 +35,9 @@ public class Auction
 
     public void PlaceBid(User user, Money amount)
     {
+        ArgumentNullException.ThrowIfNull(user);
+        ArgumentNullException.ThrowIfNull(amount);
+        
         if (user.Equals(Seller))
         {
             throw new InvalidOperationException("The seller cannot bid in its own auction.");

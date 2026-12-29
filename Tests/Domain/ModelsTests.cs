@@ -22,4 +22,14 @@ public class ModelsTests
         fakeTimeProvider.Advance(TimeSpan.FromMinutes(5));
         Assert.Equal(AuctionState.Closed, auction.AuctionState);
     }
+    [Fact]
+    public void TestAuction2()
+    {
+        // Tests that the auction cannot start with a negative bid
+        Auction auction = new(
+            new User("TestUser", new Email("test@mail.com")),
+            new Money(-5),
+            new AuctionDuration(5));
+        Assert.Equal(0,auction.CurrentBid.AmountInUsd);
+    }
 }
