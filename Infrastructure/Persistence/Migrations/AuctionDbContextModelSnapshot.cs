@@ -16,27 +16,12 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229202025_AddItemDbSet";
+    public override string LastMigrationId => "20261229214544_UsingIdsInsteadOfAggregates";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
-
-        modelBuilder.Entity("AuctionBidders", b =>
-            {
-                b.Property<int>("AuctionId")
-                    .HasColumnType("INTEGER");
-
-                b.Property<int>("BiddersId")
-                    .HasColumnType("INTEGER");
-
-                b.HasKey("AuctionId", "BiddersId");
-
-                b.HasIndex("BiddersId");
-
-                b.ToTable("AuctionBidders");
-            });
 
         modelBuilder.Entity("Domain.Models.Auction", b =>
             {
@@ -44,7 +29,7 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<int>("ProductId")
+                b.Property<int>("ItemId")
                     .HasColumnType("INTEGER");
 
                 b.Property<int>("SellerId")
@@ -52,6 +37,11 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<DateTime>("StartTime")
                     .HasColumnType("TEXT");
+
+                b.Property<string>("_biddersId")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("BiddersId");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "CurrentBid", "Domain.Models.Auction.CurrentBid#Money", b1 =>
                     {
@@ -75,7 +65,7 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("ProductId");
+                b.HasIndex("ItemId");
 
                 b.HasIndex("SellerId");
 
@@ -188,57 +178,34 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
-        modelBuilder.Entity("AuctionBidders", b =>
+        modelBuilder.Entity("Domain.Models.Auction", b =>
             {
-                b.HasOne("Domain.Models.Auction", null)
+                b.HasOne("Domain.Models.Item", null)
                     .WithMany()
-                    .HasForeignKey("AuctionId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .HasForeignKey("ItemId")
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.HasOne("Domain.Models.User", null)
                     .WithMany()
-                    .HasForeignKey("BiddersId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("Domain.Models.Auction", b =>
-            {
-                b.HasOne("Domain.Models.Item", "Product")
-                    .WithMany()
-                    .HasForeignKey("ProductId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.HasOne("Domain.Models.User", "Seller")
-                    .WithMany()
                     .HasForeignKey("SellerId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
-
-                b.Navigation("Product");
-
-                b.Navigation("Seller");
             });
 
         modelBuilder.Entity("Domain.Models.Transaction", b =>
             {
-                b.HasOne("Domain.Models.User", "Receiver")
+                b.HasOne("Domain.Models.User", null)
                     .WithMany()
                     .HasForeignKey("ReceiverId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("Domain.Models.User", "Sender")
+                b.HasOne("Domain.Models.User", null)
                     .WithMany()
                     .HasForeignKey("SenderId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
-
-                b.Navigation("Receiver");
-
-                b.Navigation("Sender");
             });
 #pragma warning restore 612, 618
     }
