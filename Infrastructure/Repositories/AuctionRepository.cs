@@ -13,8 +13,8 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
     public async Task<Auction?> GetAuctionByIdAsync(int auctionId)
     {
         return await context.Auctions
-                   .Include(a=>a.Bidders)
-                   .Include(a=>a.Seller)
+                   .Include(a => a.Bidders)
+                   .Include(a => a.Seller)
                    .FirstOrDefaultAsync(a => a.Id == auctionId)
                ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
     }
@@ -34,15 +34,17 @@ public class AuctionRepository(AuctionDbContext context) : IAuctionRepository
         await context.SaveChangesAsync();
     }
 
-    public async Task AddBidToAuctionAsync(int auctionId, Money currentBid, User bidder)
+    public async Task AddBidToAuctionAsync(int auctionId, Money currentBid, int bidderId)
     {
+        User user = await context.Users.FirstOrDefaultAsync(u => u.Id == auctionId)
+                    ?? throw new InvalidOperationException($"User with ID {bidderId} not found.");
         Auction auction = await context.Auctions
                               .Include(a => a.Bidders)
                               .Include(a => a.Seller)
                               .FirstOrDefaultAsync(a => a.Id == auctionId)
                           ?? throw new InvalidOperationException($"Auction with ID {auctionId} not found.");
 
-        auction.PlaceBid(bidder, currentBid);
+        auction.PlaceBid(user, currentBid);
         await context.SaveChangesAsync();
     }
 
