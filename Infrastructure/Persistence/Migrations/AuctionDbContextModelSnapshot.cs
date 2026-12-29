@@ -16,12 +16,27 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218084430_InitializeDatabase";
+    public override string LastMigrationId => "20261229190655_UpdateAuctionMapping";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
+
+        modelBuilder.Entity("AuctionBidders", b =>
+            {
+                b.Property<int>("AuctionId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("BiddersId")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("AuctionId", "BiddersId");
+
+                b.HasIndex("BiddersId");
+
+                b.ToTable("AuctionBidders");
+            });
 
         modelBuilder.Entity("Domain.Models.Auction", b =>
             {
@@ -32,13 +47,8 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("SellerId")
                     .HasColumnType("INTEGER");
 
-                b.ComplexProperty(typeof(Dictionary<string, object>), "AuctionDuration", "Domain.Models.Auction.AuctionDuration#AuctionDuration", b1 =>
-                    {
-                        b1.IsRequired();
-
-                        b1.Property<TimeSpan>("Duration")
-                            .HasColumnType("TEXT");
-                    });
+                b.Property<DateTime>("StartTime")
+                    .HasColumnType("TEXT");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "CurrentBid", "Domain.Models.Auction.CurrentBid#Money", b1 =>
                     {
@@ -49,6 +59,14 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Currency")
                             .IsRequired()
+                            .HasColumnType("TEXT");
+                    });
+
+                b.ComplexProperty(typeof(Dictionary<string, object>), "Duration", "Domain.Models.Auction.Duration#AuctionDuration", b1 =>
+                    {
+                        b1.IsRequired();
+
+                        b1.Property<TimeSpan>("Duration")
                             .HasColumnType("TEXT");
                     });
 
@@ -101,9 +119,6 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<int?>("AuctionId")
-                    .HasColumnType("INTEGER");
-
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(50)
@@ -144,9 +159,22 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("AuctionId");
-
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("AuctionBidders", b =>
+            {
+                b.HasOne("Domain.Models.Auction", null)
+                    .WithMany()
+                    .HasForeignKey("AuctionId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Domain.Models.User", null)
+                    .WithMany()
+                    .HasForeignKey("BiddersId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Domain.Models.Auction", b =>
@@ -177,18 +205,6 @@ partial class AuctionDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Receiver");
 
                 b.Navigation("Sender");
-            });
-
-        modelBuilder.Entity("Domain.Models.User", b =>
-            {
-                b.HasOne("Domain.Models.Auction", null)
-                    .WithMany("Bidders")
-                    .HasForeignKey("AuctionId");
-            });
-
-        modelBuilder.Entity("Domain.Models.Auction", b =>
-            {
-                b.Navigation("Bidders");
             });
 #pragma warning restore 612, 618
     }
