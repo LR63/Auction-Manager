@@ -40,7 +40,7 @@ public class ValueObjectsTests
     [Fact]
     public void TestMoney1()
     {
-        // Tests Equals et ToString
+        // Tests Equals and ToString
         Money money1 = new(100m, "USD");
         Money money2 = new(91.45m, "EUR");
         Money money3 = new(100m, "EUR");
@@ -48,8 +48,8 @@ public class ValueObjectsTests
         Assert.Equal("100 USD", money1.ToString());
         Assert.Equal("91.45 EUR", money2.ToString());
 
-        Assert.True(money1.Equals(money2));
-        Assert.False(money1.Equals(money3));
+        Assert.True(money1.Equals(money2.ChangeCurrency("USD")));
+        Assert.False(money1.ChangeCurrency("USD").Equals(money3));
     }
 
     [Fact]
